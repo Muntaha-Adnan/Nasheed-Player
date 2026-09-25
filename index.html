@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nasheed player Player</title>
+    <link rel="stylesheet" href="style.css" />
+    <script
+      src="https://kit.fontawesome.com/a9dea71c0b.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="Nasheed-player">
+        <nav>
+          <div class="circle" id="barsBtn">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#f53192"
+              stroke-width="2.5"
+            >
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </div>
+        </nav>
+        <div class="bismillah">بِسْمِ اللَّهِ</div>
+        <div class="cover-wrap">
+          <div class="cover-ring"></div>
+          <img class="cover-img" id="myCover" src="" />
+        </div>
+
+        <!-- Heart yahan aayega — track info k saath -->
+        <div class="track-info">
+          <div class="title-row">
+            <div style="flex: 1; text-align: center">
+              <div class="song-title" id="trackTitle">Tala Al Badru Alayna</div>
+              <div class="song-artist" id="trackArtist">Traditional</div>
+            </div>
+            <button class="btn btn-heart" id="btnHeart">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#f53192"
+                stroke-width="2"
+              >
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <audio id="myPlayer"></audio>
+        <div class="progress-section">
+          <div class="time-row">
+            <span id="currentTime">0:00</span>
+            <span id="totalTime">0:00</span>
+          </div>
+          <div class="progress-bar-wrapper" id="progressBar">
+            <div id="progressFill"></div>
+          </div>
+          <div class="controls">
+            <button class="btn" id="btnShuffle" title="Shuffle">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+              </svg>
+            </button>
+            <button class="btn" id="btnPrev" title="Previous">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path>
+              </svg>
+            </button>
+            <button class="btn btn-play" id="btnPlay">
+              <svg
+                id="playIcon"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                style="display: block"
+              >
+                <path d="M8 5v14l11-7z"></path>
+              </svg>
+              <svg
+                id="pauseIcon"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                style="display: none"
+              >
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+              </svg>
+            </button>
+            <button class="btn" id="btnNext" title="Next">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M6 18l8.5-6L6 6v12zm2.5-6 5.5 4V8l-5.5 4zM16 6h2v12h-2z"
+                ></path>
+              </svg>
+            </button>
+            <button class="btn" id="btnRepeat" title="Repeat">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="volume-row">
+            <svg
+              class="vol-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path
+                d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"
+              ></path>
+            </svg>
+            <input
+              type="range"
+              id="volumeSlider"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.8"
+            />
+          </div>
+        </div>
+        <div class="playlist-panel" id="playlistPanel">
+          <div class="playlist-header">
+            <button class="btn" id="closePlaylist">
+              <i class="fa-solid fa-xmark" style="color: #f53192"></i>
+            </button>
+          </div>
+
+          <!-- Tabs -->
+          <div class="playlist-tabs">
+            <button class="tab-btn active" id="tabAll">All</button>
+            <button class="tab-btn" id="tabFav">♡ Favourites</button>
+          </div>
+
+          <div class="playlist-items" id="playlistItems"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="script.js"></script>
+</html>
